@@ -1,0 +1,387 @@
+[
+  {
+    "question": "What's the \"self\" in self-attention?",
+    "answer": "Words attend to other words within the same text, rather than to a different text.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Why use multiple attention heads?",
+    "answer": "A sentence has many kinds of relationships at once. Several heads track different patterns in parallel, then combine them.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What is the only structural difference between encoder and decoder attention?",
+    "answer": "The decoder masks the future. Each token can only look at earlier tokens, while an encoder token can look at all of them.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What does \"bidirectional\" mean in BERT?",
+    "answer": "Each word is understood using the words on its left and its right, inside a single Transformer with no mask.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Why can't an encoder-only model write a long essay?",
+    "answer": "Encoders produce meaning (vectors) rather than running a next-token prediction loop. They are built to understand text, not continue it.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Does temperature affect an embedding model?",
+    "answer": "No. Temperature changes how the next token is sampled, and embedding models don't sample tokens.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Why is pretraining \"self-supervised\"?",
+    "answer": "The right answer (the next or masked word) comes from the text itself, so no human labels are needed.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Does fine-tuning change a model's weights?",
+    "answer": "Yes. Full fine-tuning adjusts them, while LoRA freezes the originals and trains small adapter weights.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Fine-tuning or RAG for answering questions about last week's policy change?",
+    "answer": "RAG. Fine-tuning isn't a dependable way to keep frequently changing facts current.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What data does supervised fine-tuning need versus continued pre-training?",
+    "answer": "Fine-tuning needs labeled input and output examples. Continued pre-training uses unlabeled domain text.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Why is LoRA cheaper than full fine-tuning?",
+    "answer": "It trains only a tiny fraction of the parameters, so it needs less GPU memory, and each task produces a small adapter instead of a full model copy.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What does \"rank\" control in LoRA?",
+    "answer": "The adapter's size and capacity. Higher rank can learn more complex changes but costs more to train and store.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What is QLoRA?",
+    "answer": "LoRA applied to a base model that has been quantized (compressed to fewer bits) to use less memory, lowering the hardware needed even further.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Training loss keeps falling but validation loss rises. What's happening?",
+    "answer": "Overfitting. The model is memorizing training examples. Fix with fewer epochs, more varied data, or a lower rank.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What is catastrophic forgetting?",
+    "answer": "The model loses general abilities it had before fine-tuning. Lower learning rates and PEFT methods help, and regression tests catch it.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Why compare against a well-prompted base model?",
+    "answer": "If a better prompt gives the same result, fine-tuning adds cost and maintenance without benefit.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What do you need to run a customized Bedrock model?",
+    "answer": "Provisioned Throughput.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "How is Bedrock fine-tuning training charged?",
+    "answer": "By tokens in the training data multiplied by epochs, plus monthly storage per custom model.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What is distillation?",
+    "answer": "A larger teacher model generates responses to your prompts, and a smaller student model is fine-tuned on them, giving a cheaper, faster model for your task.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "Does fine-tuning guarantee valid JSON or correct answers?",
+    "answer": "No. It encourages a format or tone, so validate outputs in your application.",
+    "source": "finetuning.md"
+  },
+  {
+    "question": "What are the three kinds of input whose quality affects an FM?",
+    "answer": "Prompts, retrieved information (RAG), and fine-tuning datasets.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Four data quality dimensions?",
+    "answer": "Completeness, accuracy, consistency, timeliness.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Glue DQDL vs Lambda vs Data Wrangler?",
+    "answer": "DQDL = declarative rules at scale. Lambda = custom, real-time, external-service logic. Data Wrangler = interactive profiling and transformation.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "How is a DQDL-based quality score computed?",
+    "answer": "QualityScore = (PassedRules / TotalRules) * 100, compared against an acceptance threshold (example: 85).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Which Nova model for complex, accuracy-critical validation? High volume? Real time?",
+    "answer": "Nova 2 Pro (accuracy over cost). Nova 2 Lite (volume and cost). Nova 2 Sonic (low latency).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Which retry approach handles transient failures?",
+    "answer": "Retry with exponential backoff (Step Functions retry policies).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "When do you pick sequential, parallel, or hybrid pipelines?",
+    "answer": "Sequential: guaranteed order and dependencies. Parallel: independent checks for speed. Hybrid: important validations first, independent ones in parallel.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Three Step Functions integration patterns?",
+    "answer": "Synchronous (fast operations), asynchronous (long-running), callback (external systems with custom timing).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "What does a Step Functions Choice state do in a pipeline?",
+    "answer": "Implements quality gates and conditional routing (proceed, extra processing, or reject) from validation results.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Which HTTP errors for Bedrock requests?",
+    "answer": "400 ValidationException (bad or oversized input, don't retry), 429 ThrottlingException, 408 timeout, 500/503 service-side (retry the transient ones with backoff).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Claude vs Titan vs AI21 vs Nova: where does the prompt go?",
+    "answer": "Claude: `messages[]`. Titan: `inputText` + `textGenerationConfig`. AI21: `prompt` + camelCase params. Nova: `messages[]` + `inferenceConfig` (+ `system` list).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Which SageMaker input format for real-time vs batch vs max efficiency?",
+    "answer": "JSON for real-time, CSV for batch/tabular, Protobuf for high-throughput efficiency.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Four context-truncation techniques?",
+    "answer": "Sliding window, summarization, importance-based, hybrid.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Comprehend vs Bedrock for entity extraction?",
+    "answer": "Comprehend: built-in and custom entity models with confidence scores. Bedrock: prompt-based (few-shot, JSON output), adapts to domain terms without training. Use both together for best coverage.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Healthcare pipeline order?",
+    "answer": "Bedrock (standardize notes) → Comprehend Medical (entities) → Lambda (normalize dates/measurements/dosages) → clinical decision support FM.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Complementary vs redundant multimodal relationships?",
+    "answer": "Complementary: modalities add different aspects (images + specs). Redundant: same information through different channels (video + accurate captions).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "Three kinds of cross-modal alignment?",
+    "answer": "Temporal (time-based), spatial (visual-textual), semantic (conceptual).",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "What does Amazon Transcribe add to multimodal pipelines?",
+    "answer": "Speech to text with timestamps, speaker diarization, and custom vocabulary, enabling synchronized text-audio pairs.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "What does Amazon S3 Vectors enable in a pipeline?",
+    "answer": "Native embedding storage and similarity search (semantic duplicate detection, classification, quality checks) without a separate vector database.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "What is Bedrock Data Automation and where does it fit?",
+    "answer": "A managed Bedrock capability that turns unstructured files (documents, images, audio, video) into structured output (standard output or custom blueprints). Use it at the front of the pipeline for file inputs, then validate its fields. It can also parse content for Knowledge Bases.",
+    "source": "generativeai-data-pipeline.md"
+  },
+  {
+    "question": "🔧 What about SageMaker HyperPod?",
+    "answer": "A special case for large-scale training with persistent clusters and more direct node access. It's closer to the EC2 end of the spectrum, but it isn't the SageMaker default.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Is a model's knowledge updated by RAG?",
+    "answer": "No. RAG supplies context at inference time; weights stay unchanged.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Why is LLM pre-training \"self-supervised\"?",
+    "answer": "The training target (the next word) comes from the data itself, so no human labels are needed.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Can an embeddings model write answers?",
+    "answer": "No. It only outputs vectors, so pair it with an LLM for natural-language answers.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Which service gives the most infrastructure control?",
+    "answer": "EC2 (including Trainium/Inferentia instances). SageMaker is in the middle; Bedrock has the least.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Which chip is for training vs inference?",
+    "answer": "Trainium = training. Inferentia = inference.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "What do you need to run a customized Bedrock model?",
+    "answer": "Provisioned Throughput.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Which SageMaker tool creates labeled datasets?",
+    "answer": "Ground Truth.",
+    "source": "generativeai.md"
+  },
+  {
+    "question": "Does RAG update the model's weights?",
+    "answer": "No. RAG adds retrieved text to the prompt at inference time. The weights stay frozen.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What are the three steps of RAG?",
+    "answer": "Retrieve relevant passages, augment the prompt with them, generate a grounded answer.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Why must the query use the same embedding model as the documents?",
+    "answer": "Vectors from different models live in different spaces, so distances between them are meaningless. Changing the model means re-embedding everything.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Which dimensions does Titan Text Embeddings V2 support?",
+    "answer": "1024 (default), 512 and 256. Smaller vectors save storage with a small accuracy loss.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Which vector stores support binary vectors in Bedrock Knowledge Bases?",
+    "answer": "OpenSearch Serverless and OpenSearch managed clusters.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is the default chunking strategy in Bedrock Knowledge Bases?",
+    "answer": "About 300 tokens per chunk, preserving sentence boundaries.",
+    "source": "rag.md"
+  },
+  {
+    "question": "How does hierarchical chunking work?",
+    "answer": "Documents are split into large parent chunks and small child chunks. The search matches child chunks, then each child is replaced by its parent to give the model more context.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Why can a hierarchical knowledge base return fewer results than requested?",
+    "answer": "`numberOfResults` counts child chunks, and children that share a parent are replaced by that one parent.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What does semantic chunking cost extra, and why?",
+    "answer": "It uses a foundation model to judge sentence similarity, so you pay for those model calls on top of embedding.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Which parser should you use for PDFs with charts and tables?",
+    "answer": "Bedrock Data Automation or a foundation-model parser. The default parser only extracts text.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What happens to text-only PDFs if you choose BDA or a foundation-model parser?",
+    "answer": "The chosen parser is used for all PDFs in the data source, and you pay for it.",
+    "source": "rag.md"
+  },
+  {
+    "question": "How do you attach metadata to an S3 document?",
+    "answer": "Add a sidecar file named `<file>.<ext>.metadata.json` containing `metadataAttributes`.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What do you need for metadata filtering on OpenSearch Serverless?",
+    "answer": "A vector index that uses the `faiss` engine. An `nmslib` index will not work.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is the difference between `Retrieve` and `RetrieveAndGenerate`?",
+    "answer": "`Retrieve` returns chunks only so you control the prompt and model call. `RetrieveAndGenerate` also calls a model and returns a generated answer with citations.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Why add hybrid search?",
+    "answer": "Vector search can miss exact terms such as product codes, error IDs or names. Keyword search catches them, and hybrid combines both.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is the benefit of reranking?",
+    "answer": "It re-scores candidates against the query, so you can retrieve wide, then send only the best few chunks. That raises relevance and cuts tokens and latency.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What does query decomposition do?",
+    "answer": "It splits a complex question into smaller sub-queries, retrieves for each, and combines the results into one answer.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is implicit metadata filtering?",
+    "answer": "You describe your metadata attributes, and a supported model (Claude) generates the filter from the user's question.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Which store would you pick for relationship-heavy, multi-hop questions?",
+    "answer": "Amazon Neptune Analytics, which enables GraphRAG by combining a graph with vector search.",
+    "source": "rag.md"
+  },
+  {
+    "question": "How does a structured-data knowledge base answer questions?",
+    "answer": "It converts the question into SQL, queries Redshift or the Glue Data Catalog directly (no embeddings), and generates an answer.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is the difference between `StartIngestionJob` and `IngestKnowledgeBaseDocuments`?",
+    "answer": "`StartIngestionJob` syncs a whole data source (adds, edits, deletes). `IngestKnowledgeBaseDocuments` adds, updates or deletes specific documents directly, for S3 and custom sources, without a sync.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Why do citations disappear from a custom prompt template?",
+    "answer": "The `$output_format_instructions$` placeholder was removed. It is required for citations.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is the difference between context relevance and context coverage?",
+    "answer": "Context relevance asks whether retrieved chunks are relevant to the question. Context coverage asks whether they contain all the information in the reference answer, and needs ground truth.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Why use citation precision and citation coverage together?",
+    "answer": "Precision says whether the cited passages are correct. Coverage (like recall) says whether the claims are actually supported by citations. Together they give the full view.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Managed vs customer-managed knowledge base: which gives agentic retrieval?",
+    "answer": "The managed knowledge base. The customer-managed type does not support it, but gives you control over the vector database and chunking options.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Answers are poor but ingestion succeeded. What do you check first?",
+    "answer": "Parsing and chunking quality, then retrieval settings, before changing the generation model.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What does the score in a Retrieve result mean?",
+    "answer": "How close the chunk is to the question, so higher is closer. It is not a percentage or a probability, its scale depends on the store and distance measure, and it is only meaningful when comparing chunks for the same question.",
+    "source": "rag.md"
+  },
+  {
+    "question": "What is the sessionId for in RetrieveAndGenerate?",
+    "answer": "It ties several questions into one conversation, so a follow-up like \"And in the United States?\" is understood in context. Pass the sessionId returned by the previous turn.",
+    "source": "rag.md"
+  },
+  {
+    "question": "Why should your code check for empty results before calling the model?",
+    "answer": "With no context the model may answer from its own memory. Returning \"I don't know\" when nothing was retrieved keeps the answer grounded.",
+    "source": "rag.md"
+  }
+]
